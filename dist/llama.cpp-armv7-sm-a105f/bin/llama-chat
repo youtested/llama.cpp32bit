@@ -1,0 +1,22 @@
+#!/data/data/com.termux/files/usr/bin/bash
+# Interactive chat tuned for the Galaxy A10 / Exynos 7884B (SM-A105F).
+# Usage: llama-chat [model.gguf] [extra llama-cli args...]
+set -euo pipefail
+
+BIN="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/llama-cli"
+DEFAULT_MODEL="${HOME}/models/qwen2.5-coder-0.5b-instruct-q4_k_m.gguf"
+
+MODEL="${DEFAULT_MODEL}"
+if [ $# -gt 0 ] && [ -f "$1" ]; then
+  MODEL="$1"
+  shift
+fi
+
+if [ ! -f "$MODEL" ]; then
+  echo "Model not found: $MODEL" >&2
+  echo "Put a .gguf in ${HOME}/models or pass its path as the first argument." >&2
+  exit 1
+fi
+
+# 2 big + 2 little cores is the sweet spot; 512 ctx keeps the KV cache tiny.
+exec "$BIN" -m "$MODEL" -cnv -t 4 -c 512 -n 256 --temp 0.3 --no-warmup "$@"
