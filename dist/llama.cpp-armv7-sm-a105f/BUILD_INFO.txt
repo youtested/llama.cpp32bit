@@ -1,0 +1,6 @@
+llama.cpp for Samsung Galaxy A10 (SM-A105F)
+source commit : 221f47fe6e5871505825470cbd5ed77cf2100f75 (2026-12-14)
+target        : armeabi-v7a, Android API 24, 32-bit ARM
+cpu flags     : -O3 -march=armv8-a (NEON, no dotprod/i8mm/fp16)
+features      : no OpenMP, no curl, no OpenSSL, no llamafile, tests off
+toolchain     : Android NDK r27c (clang 18), static libc++, stripped
