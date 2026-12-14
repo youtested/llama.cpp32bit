@@ -1,0 +1,23 @@
+#!/data/data/com.termux/files/usr/bin/bash
+# Find the best thread count on THIS phone. Short and battery-friendly.
+# Usage: llama-tune [model.gguf]
+set -euo pipefail
+
+BIN="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/llama-bench"
+MODEL="${1:-${HOME}/models/qwen2.5-coder-0.5b-instruct-q4_k_m.gguf}"
+
+if [ ! -f "$MODEL" ]; then
+  echo "Model not found: $MODEL" >&2
+  exit 1
+fi
+
+echo "Model: $MODEL"
+for T in 2 4 6; do
+  echo
+  echo "===== threads = $T ====="
+  "$BIN" -m "$MODEL" -p 32 -n 32 -t "$T" -r 1
+done
+
+echo
+echo "Pick the thread count with the highest 'tg' (generation) number."
+echo "On this SoC it is normally 4."
